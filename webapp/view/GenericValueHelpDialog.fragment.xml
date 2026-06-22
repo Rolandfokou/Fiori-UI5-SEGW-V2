@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="genericValueHelpDialog"
+        title="{valueHelp>/title}"
+        items="{valueHelp>/items}"
+        search="onGenericValueHelpSearch"
+        confirm="onGenericValueHelpClose"
+        cancel="onGenericValueHelpClose">
+        <StandardListItem title="{valueHelp>value}" />
+    </SelectDialog>
+</core:FragmentDefinition>

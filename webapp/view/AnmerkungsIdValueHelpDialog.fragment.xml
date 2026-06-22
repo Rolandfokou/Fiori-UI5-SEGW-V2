@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="anmerkungsIdSelectDialog"
+        title="Select AnmerkungsID"
+        class="sapUiPopupWithPadding"
+        items="{ZED_DOC_AN_SRV>/MACCTX_LIST_Set}"
+        search="onAnmerkungsIdValueHelpSearch"
+        confirm="onAnmerkungsIdValueHelpClose"
+        cancel="onAnmerkungsIdValueHelpClose">
+        <StandardListItem title="{ZED_DOC_AN_SRV>AnmerkungsID}" />
+    </SelectDialog>
+</core:FragmentDefinition>

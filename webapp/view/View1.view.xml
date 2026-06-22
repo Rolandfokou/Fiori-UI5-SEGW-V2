@@ -1,0 +1,85 @@
+<mvc:View
+    controllerName="project4.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:table="sap.ui.table">
+
+    <f:DynamicPage 
+        id="dynamicPage" 
+        headerExpanded="true" 
+        toggleHeaderOnTitleClick="true" 
+        preserveHeaderStateOnScroll="true"
+        fitContent="true"
+        class="sapUiNoContentPadding"> <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>Demo}"/>
+                </f:heading>
+
+                <f:expandedContent>
+                    <IconTabBar
+                        id="iconTabBar"
+                        select=".onFilterSelect"
+                        headerMode="Inline"
+                        class="sapUiNoContentPadding"> <items>
+                            <IconTabFilter text="{i18n>filterAll}" key="All" />
+                            <IconTabFilter text="{i18n>filterCompleted}" key="Completed" />
+                            <IconTabFilter text="{i18n>filterOpen}" key="Open" />
+                            <IconTabFilter text="{i18n>filterError}" key="Error" />
+                        </items>
+                    </IconTabBar>
+                </f:expandedContent>
+
+                <f:snappedContent>
+                    <IconTabBar
+                        id="iconTabBarSnapped"
+                        select=".onFilterSelect"
+                        headerMode="Inline"
+                        class="sapUiNoContentPadding">
+                        <items>
+                            <IconTabFilter text="{i18n>filterAll}" key="All" />
+                            <IconTabFilter text="{i18n>filterCompleted}" key="Completed" />
+                            <IconTabFilter text="{i18n>filterOpen}" key="Open" />
+                            <IconTabFilter text="{i18n>filterError}" key="Error" />
+                        </items>
+                    </IconTabBar>
+                </f:snappedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <sfb:SmartFilterBar
+                    id="smartFilterBar"
+                    entitySet="MACCTX_LIST_Set"
+                    persistencyKey="macctxSmartFilter"
+                    showClearButton="true"
+                    showGoButton="true"
+                    useToolbar="true" />
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <smartTable:SmartTable
+                id="smartTable"
+                entitySet="MACCTX_LIST_Set"
+                tableType="Table"
+                enableAutoBinding="true"
+                header="Extracted Review"
+                showRowCount="true"
+                smartFilterId="smartFilterBar"
+                beforeRebindTable=".onBeforeRebindTable"
+                enableVariantManagement="true"
+                persistencyKey="macctxSmartTable"
+                height="100%"
+                width="100%"
+                enableAutoColumnWidth="true"
+                initiallyVisibleFields="AnmerkungsID,OrderId,InvoiceId,Suppliername,Suppliernummer,AmountDue,Currency,Dateiname,emailempfangszeit,DocumentStatus,Rechnungsnummersap"
+            />
+        </f:content>
+    </f:DynamicPage>
+</mvc:View> 

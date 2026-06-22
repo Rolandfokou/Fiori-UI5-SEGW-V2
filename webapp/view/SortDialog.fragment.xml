@@ -1,0 +1,19 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		id="sortSettingsDialog"
+		confirm="handleSortDialogConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>columnAnmerkungsID}" key="AnmerkungsID" selected="true" />
+			<ViewSettingsItem text="{i18n>columnVerfahrenID}" key="VerfahrenID" />
+			<ViewSettingsItem text="{i18n>columnDateiname}" key="Dateiname" />
+			<ViewSettingsItem text="{i18n>columnDokumtyp}" key="Dokumtyp" />
+			<ViewSettingsItem text="{i18n>columnAbsender}" key="Absender" />
+			<ViewSettingsItem text="{i18n>columnStatus}" key="Status" />
+			<ViewSettingsItem text="{i18n>Dokumentid}" key="DokumentID" />
+			<ViewSettingsItem text="{i18n>DokumentID}" key="Documentid" />
+			<ViewSettingsItem text="{i18n>emailempfangszeit}" key="emailempfangszeit" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

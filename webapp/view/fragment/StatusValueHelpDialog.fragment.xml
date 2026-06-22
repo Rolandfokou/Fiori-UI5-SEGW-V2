@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="statusSelectDialog"
+        title="Select Status"
+        class="sapUiPopupWithPadding"
+        items="{statusListModel>/items}"
+        search="onStatusValueHelpSearch"
+        confirm="onStatusValueHelpClose"
+        cancel="onStatusValueHelpClose">
+        <StandardListItem title="{statusListModel>Status}" />
+    </SelectDialog>
+</core:FragmentDefinition>

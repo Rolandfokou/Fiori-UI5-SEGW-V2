@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZID_DOC_AN_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <EntityType Name="ZED_PUSH_ENTRY" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Mandt"/>
+                    <PropertyRef Name="EntryId"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EntryId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrigFname" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Value" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Duration" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InvoiceId" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Aspect type" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DateIssue" Type="Edm.String" Nullable="false" Precision="7" sap:unicode="false" sap:label="Creation Date" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false" sap:display-format="Date"/>
+                <Property Name="OrderId" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="RC Recording Event" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SenderVat" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="RC Recording Event" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="iban" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:label="Payer Name" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AccountNum" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="All Messages" sap:creatable="true" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AmountDue" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="TotalTax" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unicode="false" sap:label="Adjusted Price" sap:creatable="true" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TaxRate" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="2" sap:unicode="false" sap:label="Var. in Perc. Steps" sap:creatable="true" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocType" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Suppliernummer" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Supplier Number" sap:creatable="false" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="DateIssueFormatted" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="true"/>
+                <Property Name="DocumentStatus" Type="Edm.String" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="true" sap:filterable="true"/>
+
+                <Property Name="TaxRateFormatted" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="true"/>
+                <Property Name="TotalTaxFormatted" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="true"/>
+
+                 <Property Name="Suppliername" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Supplier Name" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZID_DOC_AN_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZED_PUSH_ENTRYSet" EntityType="ZID_DOC_AN_SRV.ZED_PUSH_ENTRY" sap:creatable="false" sap:updatable="true" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <atom:link rel="self" href="https://aadevapdap00.domain.local:44300/sap/opu/odata/sap/ZID_DOC_AN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://aadevapdap00.domain.local:44300/sap/opu/odata/sap/ZID_DOC_AN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+
+
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

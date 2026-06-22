@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZED_DOC_AN_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="MACCTX_LIST" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="AnmerkungsID"/>
+                </Key>
+                <Property Name="AnmerkungsID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="VerfahrenID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="Dateiname" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="DokumentID" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="DocumentID"/>
+                <Property Name="Dokumtyp" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="Mailbetreff" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="Mailsender" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="InvoiceId" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Rechnungsnummer"/>
+                <Property Name="DateIssue" Type="Edm.DateTime" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="OrderId" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Bestellnummer"/>
+                <Property Name="SenderVat" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="iban" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="AccountNum" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="AmountDue" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Endbetrag"/>
+                <Property Name="Currency" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Währung"/>
+                <Property Name="TotalTax" Type="Edm.Decimal" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="TaxRate" Type="Edm.Decimal" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="DocType" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="Suppliernummer" Type="Edm.String" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Suppliernummer"/> 
+                <Property Name="DocumentStatus" Type="Edm.String" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="true" sap:filterable="true" sap:label="DokumentStatus"/>
+                <Property Name="taxnumber" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true"/>
+                <Property Name="DocId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="true" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="emailempfangszeit" Type="Edm.DateTime" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" sap:label="Timestamp"/>
+                <Property Name="Rechnungsnummersap" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="true" sap:updatable="true" sap:sortable="true" sap:filterable="true" />
+            </EntityType>
+           
+            
+
+
+            <FunctionImport Name="navigateToDetail" ReturnType="ZED_DOC_AN_SRV.MACCTX_LIST" m:HttpMethod="GET" sap:action-for="ZED_DOC_AN_SRV.MACCTX_LIST">
+                <Parameter Name="AnmerkungsID" Type="Edm.String" Mode="In"/>
+            </FunctionImport>
+            <EntityContainer Name="ZED_DOC_AN_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="MACCTX_LIST_Set" EntityType="ZED_DOC_AN_SRV.MACCTX_LIST" sap:creatable="true" sap:updatable="true" sap:deletable="true" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

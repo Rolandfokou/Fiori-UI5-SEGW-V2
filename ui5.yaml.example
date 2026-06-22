@@ -1,0 +1,8 @@
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      configuration:
+        backend:
+          - path: /sap/opu/odata
+            url: https://YOUR-SAP-SERVER
+            client: 'YOUR_CLIENT'
